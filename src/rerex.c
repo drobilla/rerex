@@ -590,8 +590,13 @@ rerex_compile(const char* const    pattern,
     *end = input.offset;
   }
 
-  // "Return" a newly allocated pattern
-  if (!st && (*out = (RerexPattern*)malloc(sizeof(RerexPattern)))) {
+  if (!st) {
+    // Allocate a new pattern
+    *out = (RerexPattern*)malloc(sizeof(RerexPattern));
+  }
+
+  if (*out) {
+    // "Return" a newly allocated pattern
     (*out)->states = states;
     (*out)->start  = nfa.start;
     return REREX_SUCCESS;
