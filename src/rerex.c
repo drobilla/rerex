@@ -374,14 +374,12 @@ read_range(Input* const      input,
     return st;
   }
 
+  // The '-' is only special if there's a following element
   char max = min;
-  if (peek(input) == '-') {
-    // The '-' is only special if there's a following element
-    if (peekahead(input) != ']') {
-      eat(input);
-      if ((st = read_element(input, &max))) {
-        return st;
-      }
+  if (peek(input) == '-' && peekahead(input) != ']') {
+    eat(input);
+    if ((st = read_element(input, &max))) {
+      return st;
     }
   }
 
